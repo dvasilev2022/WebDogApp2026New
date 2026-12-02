@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+using WebDogApp.Infrastructure.Data;
+
 using WebDogApp.Core.Contracts;
 using WebDogApp.Infrastructure.Data;
 using WebDogApp.Infrastructure.Data.Domain;
@@ -23,34 +25,17 @@ namespace WebDogApp.Core.Services
         {
             return _context.Breeds.Find(breedId);
         }
-
         public List<Breed> GetBreeds()
         {
             List<Breed> breeds = _context.Breeds.ToList();
             return breeds;
         }
-
         public List<Dog> GetDogsByBreed(int breedId)
         {
-            return _context.Dogs
-                .Where(x => x.BreedId == breedId)
-                .ToList();
+            return _context.Dogs.
+                Where(x => x.BreedId == breedId).
+                ToList();
         }
 
-        Breed IBreedService.GetBreedById(int breedId)
-        {
-            throw new NotImplementedException();
-        }
-
-        List<Breed> IBreedService.GetBreeds()
-        {
-            throw new NotImplementedException();
-        }
-
-        List<Dog> IBreedService.GetDogsByBreed(int breedId)
-        {
-            throw new NotImplementedException();
-        }
     }
-
 }
